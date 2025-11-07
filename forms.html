@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>forms</title>
+  </head>
+  <body>
+    <h1>แบบฟอร์มบันทึกข้อมูลลงชีต</h1>
+
+    <form id="dataForms">
+      <label for="">First Name</label><br />
+      <input type="text" name="fname" id="fname" /><br />
+      <label for="">Last Name</label><br />
+      <input type="text" name="lname" id="lname" /><br />
+      <label for="">Tel</label><br />
+      <input type="text" name="tel" id="tel" /><br /><br />
+      <button type="button" onclick="exportToJson()">Save</button>
+    </form>
+
+    <script>
+      sheetURL =
+        "https://script.google.com/macros/s/AKfycbxVDelfaFtC2z87lPyAM4pAZ1Q6LP9nNPnj4AB2pm_N0ozfPV8wpfsRF2y5PCEev07b/exec";
+      function exportToJson() {
+        const formData = {
+          fname: document.getElementById("fname").value,
+          lname: document.getElementById("lname").value,
+          tel: document.getElementById("tel").value,
+        };
+
+        fetch(sheetURL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(formData),
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }).then(function (response) {
+          alert("บันทึกสำเร็จ");
+          return response.json();
+        });
+      }
+    </script>
+  </body>
+</html>

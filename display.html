@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Output</title>
+  </head>
+  <body>
+    <script>
+      sheetURL =
+        "https://script.google.com/macros/s/AKfycbxVDelfaFtC2z87lPyAM4pAZ1Q6LP9nNPnj4AB2pm_N0ozfPV8wpfsRF2y5PCEev07b/exec";
+
+      fetch(sheetURL)
+        .then((res) => res.json())
+        .then((data) => {
+          console.log(data);
+        });
+    </script>
+    <table></table>
+  </body>
+</html>
